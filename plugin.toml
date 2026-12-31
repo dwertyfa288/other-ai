@@ -1,0 +1,161 @@
+[plugin]
+id = "other-ai"
+# Astra 0.2.9 shows this name untranslated in its list of providers.
+name = "Other AI / Другие ИИ"
+version = "0.3.0"
+description = "Chat in Astra with ChatGPT, Claude, Gemini, DeepSeek, Grok, OpenRouter or your own AI server, using your own API key"
+author = "dwertyfa"
+license = "MIT"
+
+[entry]
+command = "target/release/other_ai"
+
+[capabilities]
+ai_provider = true
+
+# Nothing of Astra is called: the plugin talks only to the service whose model is chosen.
+[permissions]
+
+# Astra up to 0.2.9 on Windows draws every field on the plugin's card, sorted by id, and shows the raw
+# value of a choice: `ai_service` comes first, the server's fields stay together, and the value
+# is readable in both languages.
+[config]
+schema = """
+{
+  "type": "object",
+  "properties": {
+    "ai_service": {
+      "type": "string",
+      "enum": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "DeepSeek",
+        "Grok",
+        "OpenRouter",
+        "Own AI / Свой ИИ"
+      ],
+      "enumNames": [
+        "ChatGPT",
+        "Claude",
+        "Gemini",
+        "DeepSeek",
+        "Grok",
+        "OpenRouter",
+        "$service.own"
+      ],
+      "title": "$config.ai_service.title",
+      "description": "$config.ai_service.description",
+      "x-astra-section": "ai_provider"
+    },
+    "openai_key": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "$config.openai_key.title",
+      "description": "$config.openai_key.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "ChatGPT"
+      }
+    },
+    "claude_key": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "$config.claude_key.title",
+      "description": "$config.claude_key.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "Claude"
+      }
+    },
+    "gemini_key": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "$config.gemini_key.title",
+      "description": "$config.gemini_key.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "Gemini"
+      }
+    },
+    "deepseek_key": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "$config.deepseek_key.title",
+      "description": "$config.deepseek_key.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "DeepSeek"
+      }
+    },
+    "grok_key": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "$config.grok_key.title",
+      "description": "$config.grok_key.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "Grok"
+      }
+    },
+    "openrouter_key": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "$config.openrouter_key.title",
+      "description": "$config.openrouter_key.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "OpenRouter"
+      }
+    },
+    "own_url": {
+      "type": "string",
+      "default": "",
+      "title": "$config.own_url.title",
+      "description": "$config.own_url.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "Own AI / Свой ИИ"
+      }
+    },
+    "own_url_key": {
+      "type": "string",
+      "format": "password",
+      "default": "",
+      "title": "$config.own_url_key.title",
+      "description": "$config.own_url_key.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "Own AI / Свой ИИ"
+      }
+    },
+    "own_vision": {
+      "type": "boolean",
+      "default": false,
+      "title": "$config.own_vision.title",
+      "description": "$config.own_vision.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "Own AI / Свой ИИ"
+      }
+    },
+    "own_model": {
+      "type": "string",
+      "default": "",
+      "title": "$config.own_model.title",
+      "description": "$config.own_model.description",
+      "x-astra-section": "ai_provider",
+      "x-astra-show-if": {
+        "ai_service": "Own AI / Свой ИИ"
+      },
+      "x-astra-advanced": true
+    }
+  }
+}
+"""

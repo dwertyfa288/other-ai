@@ -1,0 +1,18 @@
+[package]
+name = "other_ai"
+version = "0.3.0"
+edition = "2024"
+authors = ["dwertyfa"]
+license = "MIT"
+description = "ChatGPT, Claude, DeepSeek, Grok or any OpenAI-compatible server in Astra, on your own key"
+
+[dependencies]
+astra-plugin-sdk = "0.7.7"
+base64 = "0.22"
+# The operating system's certificates and proxy: the ones the person's browser already uses.
+reqwest = { version = "0.12", default-features = false, features = ["json", "http2", "rustls-tls-native-roots", "system-proxy"] }
+tracing = "0.1"
+
+[profile.release]
+lto = "thin"
+strip = true
