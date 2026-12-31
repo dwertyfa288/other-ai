@@ -2,7 +2,7 @@
 id = "other-ai"
 # Astra 0.2.9 shows this name untranslated in its list of providers.
 name = "Other AI / Другие ИИ"
-version = "0.3.0"
+version = "0.1.0"
 description = "Chat in Astra with ChatGPT, Claude, Gemini, DeepSeek, Grok, OpenRouter or your own AI server, using your own API key"
 author = "dwertyfa"
 license = "MIT"
